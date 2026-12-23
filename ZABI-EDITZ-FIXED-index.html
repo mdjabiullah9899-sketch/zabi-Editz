@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08080b">
+<title>ZABI EDITZ</title>
+<style>
+:root{--bg:#08080b;--panel:#15151c;--panel2:#20202a;--line:#30303b;--red:#ed174c;--white:#fff;--muted:#a5a5b2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0d0d12;border-bottom:1px solid var(--line);padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;letter-spacing:1px;font-size:18px}.brand span{color:var(--red)}.tag{font-size:9px;color:var(--muted);letter-spacing:1px}
+main{max-width:850px;margin:auto;padding:14px 12px 90px}.view{display:none}.view.active{display:block}
+.hero,.card{background:linear-gradient(145deg,#191922,#101015);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.hero{border-color:#612035;background:radial-gradient(circle at 90% 0%,#5a102b 0,transparent 48%),#14141b}
+h1{font-size:26px;margin:4px 0 8px}h1 span{color:var(--red)}p{color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:11px 13px;border-radius:11px;font-weight:700;font-size:13px;cursor:pointer}
+button:active{transform:scale(.98)}.primary{background:var(--red);border-color:var(--red)}.wide{width:100%}
+.tile{text-align:left;min-height:95px;background:#17171f}.tile b{display:block;margin:7px 0}.tile small{color:var(--muted);font-weight:400}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;background:#20202a;color:white;border:1px solid var(--line);border-radius:9px;font:inherit}
+input[type=file]{padding:8px}input[type=range]{padding:0;accent-color:var(--red)}
+.preview{background:#030305;border:1px solid var(--line);border-radius:12px;min-height:180px;display:flex;justify-content:center;align-items:center;overflow:hidden;margin:10px 0}
+canvas{max-width:100%;max-height:55vh;display:block}video{width:100%;max-height:55vh;background:#000}
+.tools{display:flex;gap:7px;overflow:auto;padding:5px 0}.tools button{white-space:nowrap}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#101016;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:8;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{border:0;border-radius:0;background:transparent;color:var(--muted);font-size:11px;padding:10px 2px}.nav button.active{color:#ff4771}
+.note{font-size:12px;color:#ffc2d1;background:#351321;border:1px solid #68223b;padding:10px;border-radius:10px;line-height:1.5}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:12px}.clip{padding:9px;border:1px solid var(--line);border-radius:9px;margin:6px 0;background:#17171f}
+.chatbox{height:48vh;min-height:300px;overflow:auto;background:#0d0d12;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}.bubble{max-width:88%;padding:10px 12px;border-radius:13px;margin:8px 0;white-space:pre-wrap;line-height:1.5}.bubble.user{background:#512033;margin-left:auto}.bubble.ai{background:#20202a;margin-right:auto}.chat-compose{display:flex;gap:7px;align-items:flex-end}.chat-compose textarea{min-height:45px;max-height:110px;resize:vertical}.chat-compose button{flex:0 0 auto}.chat-tools{display:flex;gap:7px;flex-wrap:wrap}.chat-tools button{font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+</style>
+</head>
+<body>
+<header><div><div class="brand">ZABI <span>EDITZ</span></div><div class="tag">CREATE YOUR STYLE. EDIT YOUR STORY.</div></div><button onclick="show('settings')">⚙️</button></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero"><div class="tag">YOUR MOBILE CREATIVE STUDIO</div><h1>ZABI <span>EDITZ</span></h1><p>Video, photo, slideshow and news design tools in one place. Designed for Android phones.</p><div class="row"><button class="primary" onclick="show('video')">🎬 Start Video</button><button onclick="show('photo')">🖼️ Edit Photo</button></div></div>
+ <div class="grid">
+  <button class="tile" onclick="show('video')">🎬<b>Video Editor</b><small>Import, preview, trim and export recording</small></button>
+  <button class="tile" onclick="show('photo')">🖼️<b>Photo Studio</b><small>Filters, brightness, text and download</small></button>
+  <button class="tile" onclick="show('slideshow')">🎞️<b>Photo to Video</b><small>Create a slideshow with your photos</small></button>
+  <button class="tile" onclick="show('news')">📺<b>News Maker</b><small>Breaking news graphic and ticker</small></button>
+  <button class="tile" onclick="show('projects')">💾<b>My Projects</b><small>Saved project notes on this device</small></button>
+  <button class="tile" onclick="show('ai')">🤖<b>ZABI AI</b><small>Hindi, English & Bhojpuri assistant</small></button>
+  <button class="tile" onclick="show('settings')">⚙️<b>Settings</b><small>App information and privacy</small></button>
+ </div>
+ <div class="note">This is an offline-friendly starter editor. It does not include CapCut-level AI, automatic background removal, cloud music libraries or guaranteed 4K rendering. Export quality depends on your browser and phone.</div>
+</section>
+
+<section id="video" class="view">
+ <h2>🎬 Video Editor</h2>
+ <div class="card"><label>Select a video from your phone</label><input id="videoFile" type="file" accept="video/*"><div class="preview"><video id="videoPreview" controls playsinline></video></div>
+ <div class="row"><button onclick="videoPreview.play()">▶ Play</button><button onclick="videoPreview.pause()">⏸ Pause</button></div>
+ <label>Start time (seconds)</label><input id="vstart" type="number" min="0" value="0" step=".1">
+ <label>End time (seconds)</label><input id="vend" type="number" min="0" value="0" step=".1">
+ <p class="muted">Use the selected start/end values to preview a section. Direct lossless trimming/export is not included in this starter version.</p>
+ <button class="primary wide" onclick="previewTrim()">Preview selected section</button>
+ </div>
+ <div class="card"><b>Quick tools</b><div class="tools"><button onclick="videoPreview.playbackRate=.5">0.5×</button><button onclick="videoPreview.playbackRate=1">1×</button><button onclick="videoPreview.playbackRate=2">2×</button><button onclick="videoPreview.requestFullscreen?.()">Full screen</button></div></div>
+</section>
+
+<section id="photo" class="view">
+ <h2>🖼️ Photo Studio</h2>
+ <div class="card"><label>Choose photo</label><input id="photoFile" type="file" accept="image/*"><div class="preview"><canvas id="photoCanvas" width="900" height="900"></canvas></div>
+ <label>Brightness <span id="brightVal">100%</span></label><input id="brightness" type="range" min="40" max="160" value="100" oninput="brightVal.textContent=this.value+'%';drawPhoto()">
+ <label>Contrast <span id="contrastVal">100%</span></label><input id="contrast" type="range" min="40" max="180" value="100" oninput="contrastVal.textContent=this.value+'%';drawPhoto()">
+ <label>Saturation <span id="satVal">100%</span></label><input id="saturation" type="range" min="0" max="200" value="100" oninput="satVal.textContent=this.value+'%';drawPhoto()">
+ <label>Add text on photo</label><input id="photoText" type="text" placeholder="Write your text">
+ <div class="row"><button onclick="drawPhoto()">Apply changes</button><button class="primary" onclick="downloadPhoto()">Download JPG</button></div></div>
+</section>
+
+<section id="slideshow" class="view">
+ <h2>🎞️ Photo to Video</h2><div class="card"><label>Select multiple photos</label><input id="slidesFiles" type="file" accept="image/*" multiple>
+ <label>Seconds per photo</label><input id="slideDuration" type="number" min="1" max="10" value="2">
+ <div id="slideCount" class="muted">No photos selected</div><div class="preview"><canvas id="slideCanvas" width="720" height="1280"></canvas></div>
+ <div class="row"><button onclick="previewSlides()">▶ Preview slideshow</button><button class="primary" onclick="recordSlides()">● Create video</button></div>
+ <p class="muted">The video is recorded in real time while the slideshow plays. Keep this screen open until recording finishes. MP4 support depends on your browser; WebM is commonly supported.</p></div>
+</section>
+
+<section id="news" class="view">
+ <h2>📺 ZABI News Maker</h2><div class="card"><label>News headline</label><input id="newsHeadline" value="BREAKING NEWS: BIG UPDATE">
+ <label>Location / reporter</label><input id="newsLocation" value="REPORT: MR ZABI | MOTIHARI">
+ <label>News details</label><textarea id="newsDetails" rows="3" placeholder="Write your news details here"></textarea>
+ <div class="preview"><canvas id="newsCanvas" width="1280" height="720"></canvas></div>
+ <div class="row"><button onclick="drawNews()">Update design</button><button class="primary" onclick="downloadNews()">Download PNG</button></div></div>
+</section>
+
+<section id="projects" class="view">
+ <h2>💾 My Projects</h2><div class="card"><label>Project name</label><input id="projectName" placeholder="My new project"><label>Notes</label><textarea id="projectNotes" rows="3" placeholder="Write project details"></textarea><button class="primary wide" onclick="saveProject()">Save project</button></div><div id="projectList"></div></section>
+
+
+<section id="ai" class="view">
+ <h2>🤖 ZABI AI</h2>
+ <div class="card"><b>Hey! 👋 कैसे हो आप?</b><p>Zabi Editz में आपका स्वागत है। आप ठीक हो? घर पर सब कैसे हैं? परिवार में सब अच्छे हैं ना? आज मैं आपकी क्या मदद कर सकता हूँ? ❤️</p>
+ <label>Gemini API key (AI चलाने के लिए जरूरी)</label><input id="geminiKey" type="password" autocomplete="off" placeholder="अपनी Gemini API key यहाँ डालें">
+ <p class="muted">यह static website है, इसलिए AI चलाने के लिए आपकी अपनी API key चाहिए। Key केवल इस ब्राउज़र की memory में रहती है; पेज बंद/रीलोड करने पर दोबारा डालनी होगी। API की free limits/availability Google तय करता है। अपनी key किसी से साझा न करें।</p>
+ <div class="chat-tools"><button onclick="startVoice()">🎙️ बोलकर लिखें</button><button onclick="speakLast()">🔊 जवाब सुनें</button><button onclick="newAIChat()">＋ New Chat</button><button onclick="showAIHistory()">🕘 Chat History</button></div>
+ <div id="aiChat" class="chatbox" aria-live="polite"></div>
+ <div class="chat-compose"><textarea id="aiPrompt" rows="2" placeholder="अपना सवाल लिखें…"></textarea><button class="primary" id="aiSend" onclick="sendAI()">Send</button></div>
+ <div id="aiStatus" class="muted" style="margin-top:7px">AI जवाब के लिए इंटरनेट और Gemini API key जरूरी है।</div></div>
+</section>
+
+<section id="settings" class="view">
+ <h2>⚙️ Settings & About</h2><div class="card"><b>ZABI EDITZ</b><p>CREATE YOUR STYLE. EDIT YOUR STORY.</p><p class="muted">Designed by Mr Zabi</p><hr style="border-color:var(--line)"><p class="muted">Your selected media is processed locally in your browser by this starter app. Do not upload private photos to websites you do not trust. Browser storage may be cleared by your device.</p><button onclick="show('home')">Back to Home</button></div>
+</section>
+<footer>DESIGNED BY MR ZABI · ZABI EDITZ</footer>
+</main>
+<nav class="nav" style="grid-template-columns:repeat(6,1fr)">
+ <button class="active" data-page="home" onclick="show('home')">⌂<br>Home</button>
+ <button data-page="video" onclick="show('video')">▶<br>Video</button>
+ <button data-page="photo" onclick="show('photo')">▧<br>Photo</button>
+ <button data-page="slideshow" onclick="show('slideshow')">▣<br>Slideshow</button>
+ <button data-page="news" onclick="show('news')">▤<br>News</button>
+ <button data-page="ai" onclick="show('ai')">🤖<br>AI</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+function show(page){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='news')drawNews();if(page==='projects')renderProjects();window.scrollTo(0,0)}
+let photoImage=null;
+$('photoFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);photoImage=new Image();photoImage.onload=drawPhoto;photoImage.src=u});
+function drawPhoto(){const c=$('photoCanvas'),x=c.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,c.width,c.height);if(!photoImage){x.fillStyle='#aaa';x.font='30px sans-serif';x.textAlign='center';x.fillText('Choose a photo to start',450,450);return}const scale=Math.min(c.width/photoImage.width,c.height/photoImage.height);const w=photoImage.width*scale,h=photoImage.height*scale;x.filter=`brightness(${$('brightness').value}%) contrast(${$('contrast').value}%) saturate(${$('saturation').value}%)`;x.drawImage(photoImage,(c.width-w)/2,(c.height-h)/2,w,h);x.filter='none';const t=$('photoText').value;if(t){x.font='bold 52px sans-serif';x.textAlign='center';x.lineWidth=5;x.strokeStyle='#000';x.fillStyle='#fff';x.strokeText(t,c.width/2,c.height-65);x.fillText(t,c.width/2,c.height-65)}}
+function downloadCanvas(c,name,type='image/png'){const a=document.createElement('a');a.href=c.toDataURL(type,.92);a.download=name;a.click()}
+function downloadPhoto(){if(!photoImage)return alert('Please choose a photo first.');drawPhoto();downloadCanvas($('photoCanvas'),'ZABI-EDITZ-photo.jpg','image/jpeg')}
+$('videoFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)$('videoPreview').src=URL.createObjectURL(f)});
+function previewTrim(){const v=$('videoPreview');if(!v.src)return alert('Choose a video first.');const s=Math.max(0,Number($('vstart').value)||0),e=Number($('vend').value)||v.duration;v.currentTime=Math.min(s,v.duration||s);v.play();if(e>s){const stop=()=>{if(v.currentTime>=e){v.pause();v.removeEventListener('timeupdate',stop)}};v.addEventListener('timeupdate',stop)}}
+let slideImages=[];
+$('slidesFiles').addEventListener('change',async e=>{slideImages=[];for(const f of [...e.target.files]){const im=new Image();im.src=URL.createObjectURL(f);await new Promise(r=>im.onload=r);slideImages.push(im)}$('slideCount').textContent=slideImages.length+' photo(s) selected';if(slideImages.length)paintSlide(0)});
+function paintSlide(i){const c=$('slideCanvas'),x=c.getContext('2d');x.fillStyle='#050505';x.fillRect(0,0,c.width,c.height);const im=slideImages[i];if(!im)return;const s=Math.max(c.width/im.width,c.height/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(c.width-w)/2,(c.height-h)/2,w,h)}
+let slideTimer=null;
+function previewSlides(){if(!slideImages.length)return alert('Select photos first.');let i=0;clearInterval(slideTimer);paintSlide(i);slideTimer=setInterval(()=>{i=(i+1)%slideImages.length;paintSlide(i)},Math.max(1,Number($('slideDuration').value)||2)*1000)}
+async function recordSlides(){if(!slideImages.length)return alert('Select photos first.');const c=$('slideCanvas');if(!c.captureStream||!window.MediaRecorder)return alert('Video recording is not supported by this browser. Try the latest Chrome.');clearInterval(slideTimer);const stream=c.captureStream(30);let mime='video/webm';if(MediaRecorder.isTypeSupported('video/webm;codecs=vp9'))mime='video/webm;codecs=vp9';const chunks=[],rec=new MediaRecorder(stream,{mimeType:mime});rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ZABI-EDITZ-slideshow.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);alert('Slideshow video saved.');};rec.start();const ms=Math.max(1,Number($('slideDuration').value)||2)*1000;for(let i=0;i<slideImages.length;i++){paintSlide(i);await new Promise(r=>setTimeout(r,ms))}rec.stop()}
+function drawNews(){const c=$('newsCanvas'),x=c.getContext('2d');const g=x.createLinearGradient(0,0,1280,720);g.addColorStop(0,'#090b15');g.addColorStop(1,'#202637');x.fillStyle=g;x.fillRect(0,0,1280,720);x.fillStyle='#ed174c';x.fillRect(0,0,1280,105);x.fillStyle='#fff';x.font='bold 54px Arial';x.fillText('ZABI REPORTS',45,72);x.fillStyle='#ed174c';x.fillRect(0,500,1280,115);x.fillStyle='#fff';x.font='bold 52px Arial';wrapText(x,$('newsHeadline').value.toUpperCase(),45,230,1180,65);x.fillStyle='#fff';x.font='30px Arial';wrapText(x,$('newsDetails').value||'LATEST NEWS UPDATE',50,365,1160,42);x.fillStyle='#fff';x.fillRect(0,640,1280,80);x.fillStyle='#111';x.font='bold 27px Arial';x.fillText($('newsLocation').value.toUpperCase(),40,692);x.fillStyle='#fff';x.font='bold 22px Arial';x.fillText('BREAKING',1050,565)}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){let line='';for(const word of text.split(' ')){const test=line+word+' ';if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word+' ';y+=lineHeight}else line=test}ctx.fillText(line,x,y)}
+function downloadNews(){drawNews();downloadCanvas($('newsCanvas'),'ZABI-REPORTS-news.png')}
+function saveProject(){const name=$('projectName').value.trim();if(!name)return alert('Enter a project name.');const arr=JSON.parse(localStorage.getItem('zabiProjects')||'[]');arr.unshift({name,notes:$('projectNotes').value,date:new Date().toLocaleString()});localStorage.setItem('zabiProjects',JSON.stringify(arr.slice(0,30)));$('projectName').value='';$('projectNotes').value='';renderProjects();alert('Project note saved on this device.')}
+function renderProjects(){const arr=JSON.parse(localStorage.getItem('zabiProjects')||'[]');$('projectList').innerHTML=arr.length?arr.map((p,i)=>`<div class="clip"><b>${escapeHTML(p.name)}</b><div class="muted">${escapeHTML(p.date)}</div><p>${escapeHTML(p.notes)}</p><button onclick="deleteProject(${i})">Delete</button></div>`).join(''):'<p class="muted">No saved projects yet.</p>'}
+function deleteProject(i){const arr=JSON.parse(localStorage.getItem('zabiProjects')||'[]');arr.splice(i,1);localStorage.setItem('zabiProjects',JSON.stringify(arr));renderProjects()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+drawPhoto();drawNews();
+// ZABI AI: browser-side Gemini connection. No API key is embedded in the app.
+let aiMessages=[]; let lastAIText=''; let aiHistory=JSON.parse(localStorage.getItem('zabiAIHistory')||'[]');
+newAIChat();
+function addBubble(role,text){const d=document.createElement('div');d.className='bubble '+role;d.textContent=text;$('aiChat').appendChild(d);$('aiChat').scrollTop=$('aiChat').scrollHeight}
+function newAIChat(){if(aiMessages.length){aiHistory.unshift({date:new Date().toLocaleString(),messages:aiMessages.slice()});aiHistory=aiHistory.slice(0,20);localStorage.setItem('zabiAIHistory',JSON.stringify(aiHistory))}aiMessages=[];$('aiChat').innerHTML='';addBubble('ai','Hey! 👋 कैसे हो आप? Zabi Editz में आपका स्वागत है। आप ठीक हो? घर पर सब कैसे हैं? परिवार में सब अच्छे हैं ना? आज मैं आपकी क्या मदद कर सकता हूँ? ❤️');$('aiStatus').textContent='नई चैट शुरू हुई।'}
+async function sendAI(){const prompt=$('aiPrompt').value.trim(),key=$('geminiKey').value.trim();if(!prompt)return;if(!key){$('aiStatus').textContent='पहले Gemini API key डालें। Google AI Studio से key बनाई जा सकती है।';return}const btn=$('aiSend');btn.disabled=true;addBubble('user',prompt);aiMessages.push({role:'user',parts:[{text:prompt}]});$('aiStatus').textContent='ZABI AI जवाब तैयार कर रहा है…';try{const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system_instruction:{parts:[{text:'You are ZABI AI inside the ZABI EDITZ app. Be friendly, helpful and concise. Reply in the language the user uses: Hindi, English or Bhojpuri. Help with photo/video editing, captions, hashtags and general questions. Never claim an edit or export happened unless it actually did.'}]},contents:aiMessages})});const data=await response.json();if(!response.ok)throw new Error(data.error?.message||'API request failed');const answer=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'माफ कीजिए, जवाब नहीं मिला।';aiMessages.push({role:'model',parts:[{text:answer}]});lastAIText=answer;addBubble('ai',answer);$('aiStatus').textContent='जवाब मिल गया।'}catch(err){aiMessages.pop();$('aiStatus').textContent='AI error: '+err.message;addBubble('ai','अभी जवाब नहीं मिल पाया। ऊपर दिख रहे AI error को जाँचें।')}finally{btn.disabled=false}}
+function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('aiStatus').textContent='इस browser में voice typing support नहीं है। Chrome में कोशिश करें।';return}const r=new SR();r.lang='hi-IN';r.onresult=e=>{$('aiPrompt').value=e.results[0][0].transcript};r.onerror=()=>{$('aiStatus').textContent='Voice input नहीं चल पाया।'};r.start()}
+function speakLast(){if(!lastAIText)return; if(!('speechSynthesis'in window)){ $('aiStatus').textContent='इस browser में voice output उपलब्ध नहीं है।';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastAIText);u.lang='hi-IN';speechSynthesis.speak(u)}
+function showAIHistory(){if(!aiHistory.length){$('aiStatus').textContent='अभी कोई पुरानी चैट सेव नहीं है।';return}const lines=aiHistory.map((h,i)=>`${i+1}. ${h.date} — ${h.messages.filter(m=>m.role==='user').map(m=>m.parts[0].text).join(' | ')}`).join('\n');alert('Chat History\n\n'+lines)}
+$('aiPrompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAI()}});
+
+</script>
+</body>
+</html>
